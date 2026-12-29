@@ -4,6 +4,8 @@
 
 **Ariel Anders** | Takehome Assignment
 
+Install commands and the test suite (27 tests) checked on 2026-12-29 with Python 3.10. The live Scale API path was not run.
+
 See [REFLECTION.md](REFLECTION.md) for approach, quality checks, per-task results, and future work.
 
 ---
@@ -18,17 +20,19 @@ pip install -r requirements.txt
 
 ### Environment Setup (for live API usage)
 
-Create a `.env` file in the `traffic_light_quality_check/` directory:
+Set the key in your shell:
 
 ```bash
-echo "SCALE_API_KEY=your_api_key_here" > .env
+export SCALE_API_KEY=your_api_key_here
 ```
+
+A `.env` file in the `traffic_light_quality_check/` directory also works, but only if `python-dotenv` is installed. Neither install command above installs it, so run `pip install python-dotenv` first.
 
 This is only required when running against the live Scale API (i.e. without `--file`). When using `--file` with a pre-collected JSON dump, no API key is needed.
 
 ### Running the CLI
 
-**From the Scale API** (primary — requires `SCALE_API_KEY` in `.env`):
+**From the Scale API** (primary — requires `SCALE_API_KEY`):
 ```bash
 PYTHONPATH=src python3 -m observe_sign \
   --project-id <your-project-id> \
